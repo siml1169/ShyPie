@@ -8,7 +8,7 @@ Current state and repeatable checklist for the ShyPie packages and the two plugi
 |---|---|---|
 | PII core | `@shypie_privacy/pii-core@0.3.0` — published | library only |
 | Local extractor | `@shypie_privacy/local-extract@0.3.0` — published | library only |
-| DSH bundle | `@shypie_privacy/dsh-privacy-gate@0.3.0` — published | DSH catalog [PR #12308](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12308) **merged** |
+| DSH bundle | `@shypie_privacy/dsh-privacy-gate@0.3.1` — published | DSH catalog [PR #12308](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12308) **merged** |
 | Legacy Magpie middleware | npm `@shypie_privacy/magpie-privacy-gate@0.4.0` — published; canonical community package still in review | ShyPie mirror published; canonical remains community-controlled |
 | Community Magpie middleware | upstream **`0.4.0`** in review ([PR #1111](https://github.com/magpie-community/plugins/pull/1111)); npm not published | community registry [PR #685](https://github.com/magpie-community/plugins/pull/685) **merged** |
 
@@ -30,7 +30,7 @@ media class instead of echoing an untrusted `media_type`.
 
 ## 1. ShyPie npm releases
 
-`pii-core`, `local-extract` and the DSH bundle are published at `0.3.0`; the ShyPie-scoped Magpie
+`pii-core` and `local-extract` are published at `0.3.0`; the DSH bundle is at `0.3.1`; the ShyPie-scoped Magpie
 mirror is published at `0.4.0`. `npm pack --dry-run` in each directory checks the `files` allowlist.
 The coordinated `0.3.0` release is tagged `v0.3.0`.
 
@@ -118,7 +118,7 @@ Install the current source features from the checkout:
 dsh plugin --profile <name> add "$repo/plugins/dsh-privacy-gate"
 ```
 
-Install the published npm release (`0.3.0`, including filter/PDF extraction):
+Install the published npm release (`0.3.1`, including filter/PDF extraction):
 
 ```bash
 dsh plugin --profile <name> add @shypie_privacy/dsh-privacy-gate
@@ -128,7 +128,7 @@ dsh plugin --profile <name> add @shypie_privacy/dsh-privacy-gate
 
 ## 4. Checklist
 
-- [x] `pii-core`, `local-extract`, DSH and legacy Magpie published at `0.3.0`.
+- [x] `pii-core`, `local-extract`, DSH and legacy Magpie published (`0.3.0`, `0.3.0`, `0.3.1`, `0.4.0`).
 - [x] ShyPie-scoped Magpie mirror published at `0.4.0`.
 - [x] DSH bundle installs into a profile and runs a live session.
 - [x] Magpie middleware source, `cases.json` and test are in-tree.
@@ -137,11 +137,11 @@ dsh plugin --profile <name> add @shypie_privacy/dsh-privacy-gate
 - [ ] Magpie `0.4.0` per-agent controls merged (PR #1111).
 - [x] ShyPie mirror synchronized to `0.4.0` source.
 - [x] Local Magpie checks: `bun test packages/privacy-gate` (76/76) and `bun scripts/check.mjs`; mirror `npm test` (72/72).
-- [x] All four `@shypie_privacy` packages published: three at `0.3.0`, Magpie mirror at `0.4.0`.
+- [x] All four `@shypie_privacy` packages published: `pii-core` / `local-extract` `0.3.0`, DSH `0.3.1`, Magpie mirror `0.4.0`.
 - [ ] Community Magpie package published to npm (not ShyPie-controlled).
 - [x] Guide-MIME issue fixed and closed ([#795](https://github.com/magpie-community/plugins/issues/795), by `0.3.1`).
 - [x] DSH catalog entry merged ([PR #12308](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12308)).
-- [x] DSH source `0.3.0` (filter mode, image/PDF extraction) published and tagged.
+- [x] DSH source `0.3.0` published and tagged; `0.3.1` includes the tool-registry egress fix.
 - [x] `0.3.0` version bump applied to all ShyPie packages; the in-tree Magpie package has since
       reached `0.3.1` upstream.
 - [ ] Legacy `@shypie_privacy/magpie-privacy-gate` old `0.1.1` stage rejected and `0.3.0` deprecated.
