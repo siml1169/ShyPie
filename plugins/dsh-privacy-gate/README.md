@@ -17,7 +17,7 @@ see it: anything un-maskable or uninspectable fails the turn.
 | Guards | `ctx.tools.guard()` | Denies `read_image` outright, and denies `read` of binary/document extensions outside `allowPaths`. |
 | Round trip | `privacy_rehydrate` | Resolves placeholders **inside the tool**, writes the plaintext to a local artifact, and returns only `{ path, replaced, kinds }`. |
 | Extra (defensive) | `tools/ptc-dispatch-log` | Masks the durable log copy of `run_code` sub-dispatches. |
-| 4 — egress | `llm/stream` (waterfall, prepended) | Inspects the exact final request before adapter dispatch. Rejects image/file/audio/video blocks, unknown block types, BLOB, provider/model outside the allowlists, and over-budget requests. In `textPolicy: filter` it allows plaintext PII through the default Magpie-only provider, for Magpie to mask; `mask` also rejects PII. Returns a terminal error before `next()`, so no HTTP request reaches Magpie. |
+| 4 — egress | `llm/stream` (waterfall, prepended) | Inspects the exact final request before adapter dispatch. Rejects image/file/audio/video blocks, unknown conversation block types, BLOB, provider/model outside the allowlists, and over-budget requests. DSH `tool-addition` / `tool-removal` registry controls are accepted as metadata, not treated as unknown content. In `textPolicy: filter` it allows plaintext PII through the default Magpie-only provider, for Magpie to mask; `mask` also rejects PII. Returns a terminal error before `next()`, so no HTTP request reaches Magpie. |
 
 ## Files
 
@@ -304,7 +304,7 @@ prompt-injected instruction must not be able to turn the gate off by itself. It 
 ## Tests
 
 ```
-node --test                     # 153 tests, no network, synthetic fixtures only
+node --test                     # 154 tests, no network, synthetic fixtures only
 node scripts/vendor-core.mjs --check   # vendor copy is current
 node scripts/activation-check.mjs      # needs @deepseek-ai/schemastery resolvable
 ```

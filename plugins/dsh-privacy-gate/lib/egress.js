@@ -33,6 +33,10 @@ export const EGRESS_BLOCKED_CODE = 'PRIVACY_EGRESS_BLOCKED'
 
 const MEDIA_TYPES = Object.freeze(['image', 'file', 'audio', 'video'])
 const KNOWN_TYPES = Object.freeze(['text', 'reasoning', 'tool-call', 'tool-result'])
+// DSH's dynamic tool registry emits developer control blocks when tools are
+// added or removed (for example when Agent Teams starts). They carry tool names,
+// not conversation content, and must not be treated as unknown user blocks.
+const TOOL_REGISTRY_TYPES = Object.freeze(['tool-addition', 'tool-removal'])
 
 function isPlainObject(value) {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -167,6 +171,12 @@ export function inspectEgress(request, deps, cache = null) {
         if (!isPlainObject(block)) throw Object.assign(new Error('block'), { egressReason: 'MALFORMED_BLOCK' })
         const type = block.type
         if (MEDIA_TYPES.includes(type)) throw Object.assign(new Error('media'), { egressReason: `MEDIA_${String(type).toUpperCase()}` })
+        if (TOOL_REGISTRY_TYPES.includes(type)) {
+          if (typeof block.toolName !== 'string' || block.toolName.length === 0) {
+            throw Object.assign(new Error('tool-control'), { egressReason: 'MALFORMED_TOOL_CONTROL' })
+          }
+          continue
+        }
         if (!KNOWN_TYPES.includes(type)) throw Object.assign(new Error('unknown'), { egressReason: 'UNKNOWN_BLOCK' })
         if (type === 'text' || type === 'reasoning') {
           scanString(block.text, type.toUpperCase())

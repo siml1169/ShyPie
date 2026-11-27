@@ -78,6 +78,24 @@ test('tool-result content is scanned, including its media blocks', () => {
   assert.equal(media.reason, 'MEDIA_IMAGE')
 })
 
+test('tool-registry addition and removal control blocks are metadata, not content', () => {
+  const verdict = inspectEgress(request([{
+    role: 'developer',
+    content: [
+      { type: 'tool-addition', toolName: 'team_task_create' },
+      { type: 'tool-addition', toolName: 'team_task_list' },
+      { type: 'tool-removal', toolName: 'team_task_update' },
+    ],
+  }]), deps())
+  assert.deepEqual(verdict, { ok: true })
+
+  const malformed = inspectEgress(request([{
+    role: 'developer',
+    content: [{ type: 'tool-addition' }],
+  }]), deps())
+  assert.equal(malformed.reason, 'MALFORMED_TOOL_CONTROL')
+})
+
 test('unknown block types and malformed bodies fail closed', () => {
   assert.equal(inspectEgress(request([{ role: 'user', content: [{ type: 'mystery' }] }]), deps()).reason, 'UNKNOWN_BLOCK')
   assert.equal(inspectEgress(request([{ role: 'user', content: 'PII' }]), deps()).reason, 'PII')
