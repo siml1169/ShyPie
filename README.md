@@ -177,7 +177,7 @@ Measured on the reference machine (Windows 11, Node 24, no network):
 |---|---|
 | `pii-core` | 61 tests, 60 pass (1 platform skip); 50,125-char doc with 2,133 hits redacts in 11.5 ms; 300k-digit run 40 ms |
 | `local-extract` | 49/49; text PDF, Office, local OCR, and all documented block reasons |
-| `dsh-privacy-gate` | 154/154; activation check registers 3 listeners, 1 guard, 5 tools; attached-image OCR and PDF/file extraction are covered; end-to-end image OCR against real `winrt-ocr` takes about 2.5 s |
+| `dsh-privacy-gate` | 155/155; activation check registers 3 listeners, 1 guard, 5 tools; attached-image OCR and PDF/file extraction are covered; end-to-end image OCR against real `winrt-ocr` takes about 2.5 s |
 | `plugins/magpie-privacy-gate` (mirror) | 72/72 canonical middleware cases with `npm test`; the canonical in-tree `0.4.0` branch adds 4 page/policy checks (76 total) and `bun scripts/check.mjs` validates the registry. The canonical package lives in magpie-community/plugins and is not run by `tests/run-all.mjs` |
 | `e2e` | 11/11 — synthetic invoice → local text → placeholders → gateway → mock vendor, with zero plaintext on the wire |
 

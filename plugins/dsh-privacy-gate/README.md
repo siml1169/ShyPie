@@ -17,7 +17,7 @@ see it: anything un-maskable or uninspectable fails the turn.
 | Guards | `ctx.tools.guard()` | Denies `read_image` outright, and denies `read` of binary/document extensions outside `allowPaths`. |
 | Round trip | `privacy_rehydrate` | Resolves placeholders **inside the tool**, writes the plaintext to a local artifact, and returns only `{ path, replaced, kinds }`. |
 | Extra (defensive) | `tools/ptc-dispatch-log` | Masks the durable log copy of `run_code` sub-dispatches. |
-| 4 — egress | `llm/stream` (waterfall, prepended) | Inspects the exact final request before adapter dispatch. Rejects image/file/audio/video blocks, unknown conversation block types, BLOB, provider/model outside the allowlists, and over-budget requests. DSH `tool-addition` / `tool-removal` registry controls are accepted as metadata, not treated as unknown content. In `textPolicy: filter` it allows plaintext PII through the default Magpie-only provider, for Magpie to mask; `mask` also rejects PII. Returns a terminal error before `next()`, so no HTTP request reaches Magpie. |
+| 4 — egress | `llm/stream` (waterfall, prepended) | Inspects the exact final request before adapter dispatch. Rejects image/file/audio/video blocks, unknown conversation block types, BLOB, provider/model outside the allowlists, and over-budget requests. With `deferBlobToMagpie: true`, a request routed to a `magpie*` provider leaves BLOB rejection to Magpie's own middleware; non-Magpie routes still fail closed. DSH `tool-addition` / `tool-removal` registry controls are accepted as metadata, not treated as unknown content. In `textPolicy: filter` it allows plaintext PII through the default Magpie-only provider, for Magpie to mask; `mask` also rejects PII. Returns a terminal error before `next()`, so no HTTP request reaches Magpie. |
 
 ## Files
 
@@ -78,6 +78,7 @@ egressAllowProviders: ['magpie*']  # filter mode defaults to the Magpie gateway 
 egressAllowModels: []        # [] = every model
 egressMaxChars: 2000000      # reject instead of passing an uninspectable request
 egressMaxNodes: 200000
+deferBlobToMagpie: false      # true = let Magpie's middleware own BLOB for magpie* routes
 scope: session               # session (default) | system — see below
 sessionsPath: ''             # defaults to ~/.dsh/privacy/sessions.json
 ocrEngine: local             # local | vision | auto (vision is configuration-only today)
@@ -191,6 +192,7 @@ rejection paths without a browser.
 | `scope`, `allowPaths`, `extractCli`, `detectors`, `personWords`, `blockNonTextResults` | as in the row config |
 | `auditEnabled`, `auditPath` | the audit journal |
 | `egressAllowProviders`, `egressAllowModels` | egress allowlists |
+| `deferBlobToMagpie` | when true, skip the DSH BLOB rejection only for `magpie*` routes; BLOB is then Magpie middleware's responsibility |
 | `ocrEngine` | `local` (default), `vision` or `auto` — a preference, not a call |
 | `visionProvider`, `visionModel` | the provider/model a future vision fallback would use; **no image is sent anywhere today** |
 
@@ -304,7 +306,7 @@ prompt-injected instruction must not be able to turn the gate off by itself. It 
 ## Tests
 
 ```
-node --test                     # 154 tests, no network, synthetic fixtures only
+node --test                     # 155 tests, no network, synthetic fixtures only
 node scripts/vendor-core.mjs --check   # vendor copy is current
 node scripts/activation-check.mjs      # needs @deepseek-ai/schemastery resolvable
 ```

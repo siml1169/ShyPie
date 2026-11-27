@@ -94,6 +94,7 @@ const IMAGE_PART_VALUES = ['ocr', 'block']
         imageParts: String(source.imageParts ?? 'ocr'),
         fileParts: String(source.fileParts ?? 'extract'),
         textPolicy: String(source.textPolicy ?? 'filter'),
+        deferBlobToMagpie: source.deferBlobToMagpie === true,
         visionProvider: String(source.visionProvider ?? ''),
         visionModel: String(source.visionModel ?? ''),
         allowAgentDisable: source.allowAgentDisable === true,
@@ -110,6 +111,7 @@ const IMAGE_PART_VALUES = ['ocr', 'block']
       if (draft.imageParts !== initial.imageParts) patch.imageParts = draft.imageParts
       if (draft.fileParts !== initial.fileParts) patch.fileParts = draft.fileParts
       if (draft.textPolicy !== initial.textPolicy) patch.textPolicy = draft.textPolicy
+      if (draft.deferBlobToMagpie !== initial.deferBlobToMagpie) patch.deferBlobToMagpie = draft.deferBlobToMagpie
       if (draft.visionProvider !== initial.visionProvider) patch.visionProvider = draft.visionProvider
       if (draft.visionModel !== initial.visionModel) patch.visionModel = draft.visionModel
       if (draft.allowAgentDisable !== initial.allowAgentDisable) patch.allowAgentDisable = draft.allowAgentDisable
@@ -356,6 +358,29 @@ const IMAGE_PART_VALUES = ['ocr', 'block']
             'select',
             { id: 'privacy-text-policy', style: S.input, value: draft.textPolicy, onChange: update('textPolicy'), disabled: busy },
             ...TEXT_POLICY_VALUES.map((option) => h('option', { key: option, value: option }, option)),
+          ),
+        ),
+        h(
+          'label',
+          { style: S.row },
+          h(
+            'span',
+            { style: S.label },
+            h('input', {
+              type: 'checkbox',
+              checked: draft.deferBlobToMagpie,
+              onChange: (event) => {
+                setDraft((current) => ({ ...current, deferBlobToMagpie: event.target.checked }))
+                setSaved('')
+              },
+              disabled: busy,
+            }),
+            ' Defer BLOB detection to Magpie',
+          ),
+          h(
+            'p',
+            { style: S.hint },
+            'Only takes effect when the request goes to a magpie* provider. The DSH final egress guard then leaves BLOB rejection to Magpie’s own middleware; non-Magpie routes still fail closed.',
           ),
         ),
         h(

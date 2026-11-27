@@ -120,6 +120,11 @@ function matchesAny(patterns, value) {
   return false
 }
 
+/** Magpie's own middleware owns the BLOB scan for these routes. */
+function isMagpieProvider(provider) {
+  return typeof provider === 'string' && /^magpie(?:$|[-/])/i.test(provider)
+}
+
 /**
  * Inspect one final LLM request.
  * @param {object} request - `{ provider, model, messages, tools?, sessionId, signal }`.
@@ -143,6 +148,9 @@ export function inspectEgress(request, deps, cache = null) {
     if (!matchesAny(config.egressAllowProviders, String(request.provider ?? ''))) return blocked('PROVIDER', stats)
     if (!matchesAny(config.egressAllowModels, String(request.model ?? ''))) return blocked('MODEL', stats)
     if (!Array.isArray(request.messages)) return blocked('MALFORMED_MESSAGES', stats)
+    // Explicit opt-in: the request is headed to Magpie, whose middleware re-scans the
+    // body and enforces its own BLOB threshold. Do not weaken non-Magpie routes.
+    const deferBlob = config.deferBlobToMagpie === true && isMagpieProvider(request.provider)
 
     const scanString = (text, where) => {
       if (typeof text !== 'string') throw Object.assign(new Error('non-string'), { egressReason: `MALFORMED_${where}` })
@@ -151,8 +159,9 @@ export function inspectEgress(request, deps, cache = null) {
       if (stats.chars > maxChars) throw Object.assign(new Error('chars'), { egressReason: 'LIMIT_CHARS' })
       const hits = redactor.scan(text)
       if (!Array.isArray(hits)) throw Object.assign(new Error('scan'), { egressReason: 'SCAN_FAILED' })
-      if (hasBlob(hits)) throw Object.assign(new Error('blob'), { egressReason: 'BLOB' })
-      if (blockPii && hits.length > 0) throw Object.assign(new Error('pii'), { egressReason: 'PII' })
+      if (hasBlob(hits) && !deferBlob) throw Object.assign(new Error('blob'), { egressReason: 'BLOB' })
+      const nonBlobHits = deferBlob ? hits.filter((hit) => hit?.kind !== 'BLOB') : hits
+      if (blockPii && nonBlobHits.length > 0) throw Object.assign(new Error('pii'), { egressReason: 'PII' })
     }
 
     const scanContent = (content, where) => {

@@ -106,6 +106,7 @@ export const Config = z.object({
   egressAllowModels: z.array(z.string()).default([]),
   egressMaxChars: z.number().step(1).min(1).default(2_000_000),
   egressMaxNodes: z.number().step(1).min(1).default(200_000),
+  deferBlobToMagpie: z.boolean().default(false),
   scope: z.string().default('session'),
   sessionsPath: z.string().default(''),
   ocrEngine: z.string().default('local'),

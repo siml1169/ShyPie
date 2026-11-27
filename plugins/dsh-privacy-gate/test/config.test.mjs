@@ -14,6 +14,8 @@ test('empty config resolves to the documented fail-closed defaults', () => {
   assert.deepEqual(resolved.detectors, [])
   assert.deepEqual(resolved.audit, { enabled: false, path: '' })
   assert.equal(resolved.extractCli, BASE.extractCli)
+  assert.equal(resolved.deferBlobToMagpie, false)
+  assert.equal(resolveConfig({ deferBlobToMagpie: true }, BASE).deferBlobToMagpie, true)
   assert.equal(resolved.artifactDir, BASE.artifactDir)
   assert.equal(resolved.placeholderKey.file, BASE.keyFile)
   assert.equal(resolved.blockNonTextResults, true)
@@ -56,6 +58,7 @@ test('wrong types are rejected instead of coerced', () => {
   assert.throws(() => resolveConfig({ allowPaths: [''] }, BASE), /non-empty strings/)
   assert.throws(() => resolveConfig({ toolTimeoutMs: 0 }, BASE), /toolTimeoutMs must be a positive integer/)
   assert.throws(() => resolveConfig({ maxExtractChars: 1.5 }, BASE), /maxExtractChars must be a positive integer/)
+  assert.throws(() => resolveConfig({ deferBlobToMagpie: 'yes' }, BASE), /deferBlobToMagpie must be a boolean/)
 })
 
 test('a deployment without a default path fails loudly', () => {

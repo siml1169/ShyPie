@@ -103,6 +103,18 @@ test('unknown block types and malformed bodies fail closed', () => {
   assert.equal(inspectEgress({ provider: 'magpie', model: 'm' }, deps()).reason, 'MALFORMED_MESSAGES')
 })
 
+test('BLOB rejection is deferred only for Magpie routes when explicitly enabled', () => {
+  const deferred = deps({ config: { deferBlobToMagpie: true } })
+  // The mock redactor reports BLOB for this text, like pii-core would for a long token.
+  assert.deepEqual(inspectEgress(request([text('BLOB')]), deferred), { ok: true })
+  assert.equal(inspectEgress(request([text('BLOB')], { provider: 'other' }), deferred).reason, 'BLOB')
+  assert.equal(inspectEgress(request([text('BLOB')]), deps()).reason, 'BLOB')
+
+  // Deferral covers BLOB only; other PII findings still fail closed in mask mode.
+  const masked = deps({ config: { deferBlobToMagpie: true, textPolicy: 'mask' } })
+  assert.equal(inspectEgress(request([text('BLOB PII')]), masked).reason, 'PII')
+})
+
 test('provider and model allowlists are enforced', () => {
   const provider = inspectEgress(request([text('hello')]), deps({ config: { egressAllowProviders: ['other'] } }))
   assert.equal(provider.reason, 'PROVIDER')

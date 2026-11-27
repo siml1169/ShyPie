@@ -37,6 +37,7 @@ test('liveFromConfig projects the resolved row config onto the live schema', () 
     assert.equal(live.ocrEngine, 'vision')
     assert.equal(live.visionProvider, 'magpie')
     assert.equal(live.visionModel, 'qwen-vl')
+    assert.equal(live.deferBlobToMagpie, false)
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
@@ -50,11 +51,13 @@ test('a live value layers over the row config without dropping row-only keys', (
       scope: 'system',
       allowPaths: ['C:/other'],
       ocrEngine: 'auto',
+      deferBlobToMagpie: true,
     }
     const merged = resolveConfig(buildLiveRowConfig(row, live), {})
     assert.equal(merged.scope, 'system')
     assert.deepEqual(merged.allowPaths, ['C:/other'])
     assert.equal(merged.ocrEngine, 'auto')
+    assert.equal(merged.deferBlobToMagpie, true)
     // Row-only keys survive the merge.
     assert.equal(merged.sessionsPath, row.sessionsPath)
     assert.equal(merged.artifactDir, row.artifactDir)

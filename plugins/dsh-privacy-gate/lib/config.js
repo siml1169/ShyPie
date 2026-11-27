@@ -26,6 +26,7 @@ export const CONFIG_KEYS = Object.freeze([
   'egressAllowModels',
   'egressMaxChars',
   'egressMaxNodes',
+  'deferBlobToMagpie',
   'scope',
   'sessionsPath',
   'allowAgentDisable',
@@ -55,6 +56,9 @@ export const DEFAULTS = Object.freeze({
   egressAllowModels: [],
   egressMaxChars: 2_000_000,
   egressMaxNodes: 200_000,
+  // When true and the request is routed to a magpie* provider, the final egress guard
+  // leaves BLOB rejection to Magpie's own middleware. Default false: fail closed.
+  deferBlobToMagpie: false,
   // Per-session activation is the default: a session that predates first activation is left
   // alone instead of blocking every turn on history that cannot be masked.
   scope: 'session',
@@ -146,6 +150,7 @@ export function resolveConfig(raw = {}, base = {}) {
     egressAllowModels: stringList('egressAllowModels', raw.egressAllowModels ?? DEFAULTS.egressAllowModels),
     egressMaxChars: positiveInteger('egressMaxChars', raw.egressMaxChars ?? DEFAULTS.egressMaxChars),
     egressMaxNodes: positiveInteger('egressMaxNodes', raw.egressMaxNodes ?? DEFAULTS.egressMaxNodes),
+    deferBlobToMagpie: raw.deferBlobToMagpie ?? DEFAULTS.deferBlobToMagpie,
     scope: raw.scope ?? DEFAULTS.scope,
     sessionsPath: typeof (raw.sessionsPath ?? '') === 'string' ? (raw.sessionsPath ?? '') : fail('sessionsPath must be a string'),
     allowAgentDisable: raw.allowAgentDisable ?? DEFAULTS.allowAgentDisable,
@@ -158,6 +163,7 @@ export function resolveConfig(raw = {}, base = {}) {
     visionModel: typeof (raw.visionModel ?? '') === 'string' ? (raw.visionModel ?? '') : fail('visionModel must be a string'),
   }
 
+  if (typeof resolved.deferBlobToMagpie !== 'boolean') fail('deferBlobToMagpie must be a boolean')
   if (resolved.scope !== 'session' && resolved.scope !== 'system') fail('scope must be "session" or "system"')
   if (!['local', 'vision', 'auto'].includes(resolved.ocrEngine)) fail('ocrEngine must be "local", "vision" or "auto"')
   if (resolved.imageParts !== 'ocr' && resolved.imageParts !== 'block') fail('imageParts must be "ocr" or "block"')

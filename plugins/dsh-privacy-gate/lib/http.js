@@ -82,6 +82,7 @@ export const WRITABLE_FIELDS = Object.freeze([
   'auditPath',
   'egressAllowProviders',
   'egressAllowModels',
+  'deferBlobToMagpie',
   'allowAgentDisable',
   'ocrEngine',
   'imageParts',
