@@ -61,7 +61,7 @@ This is a **best-effort privacy design, not an absolute guarantee**. The named r
 |---|---|---|---|
 | `@shypie_privacy/pii-core` | `0.3.0`, `packages/pii-core` | npm published | ✅ |
 | `@shypie_privacy/local-extract` | `0.3.0`, `packages/local-extract` | npm published | ✅ |
-| `@shypie_privacy/dsh-privacy-gate` | `0.3.1`, `plugins/dsh-privacy-gate` | npm published | ✅ filter mode, image/PDF extraction, composer switch, stable egress code, tool-registry control blocks; 155/155 tests |
+| `@shypie_privacy/dsh-privacy-gate` | source `0.3.2`, `plugins/dsh-privacy-gate`; npm `0.3.1` published | DSH 0.3 compatibility fix in source | ✅ filter mode, image/PDF extraction, composer switch, stable egress code, tool-registry control blocks; 155/155 tests |
 | `@magpie-community/middleware-privacy-gate` | upstream **`0.4.0`** in review ([PR #1111](https://github.com/magpie-community/plugins/pull/1111)) after `0.3.1` at `d34785a` | npm not published; upstream merge/publish outside ShyPie control | 🟡 per-agent controls in review; 76 checks in-tree, 72 mirror cases; guide-MIME issue #795 closed |
 | legacy `@shypie_privacy/magpie-privacy-gate` | source and npm `0.4.0`, `plugins/magpie-privacy-gate` | published to npm; mirror of canonical community package | ✅ 0.4.0 published with page/panel/action; old `0.3.0` deprecation and `0.1.1` stage cleanup pending |
 | marketplace entries | `marketplace/magpie/registry-entry.json`, `marketplace/dsh/…yml` | Magpie PR #685 merged; DSH catalog PR #12308 merged | ✅ both merged |

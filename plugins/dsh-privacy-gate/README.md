@@ -58,7 +58,7 @@ installs — run the script.
 
 From npm the same bundle installs by name —
 `dsh plugin --profile <name> add @shypie_privacy/dsh-privacy-gate` — with the `vendor/`
-copy already inside the package. `engines.dsh` is `>=0.2.0 <0.3.0`
+copy already inside the package. `engines.dsh` is `>=0.2.0 <0.3.0 || ^0.3.0-rc.1`
 ([docs/publish.md](../../docs/publish.md)).
 
 ## Config (row config; overrides replace the whole block)

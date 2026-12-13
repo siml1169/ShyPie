@@ -99,7 +99,7 @@ Install the bundle **through the plugin manager**, never by editing the profile 
 The current release is `0.3.0`, with filter mode, image/PDF attachment extraction and the composer
 switch. Install it from npm with `dsh plugin --profile <name> add
 @shypie_privacy/dsh-privacy-gate`, or from the checkout for an unreleased local build. The manifest
-declares `engines.dsh` `>=0.2.0 <0.3.0`, so an older host refuses it instead of failing at load time.
+declares `engines.dsh` `>=0.2.0 <0.3.0 || ^0.3.0-rc.1`, so an older host refuses it instead of failing at load time.
 
 Then set the bundle row's config (the `cordis.patch.yml` config layer). A minimal configuration:
 

@@ -348,7 +348,14 @@ export function buildToolDefinitions(deps) {
         }
         audit.record({ kind: `session-${action}`, length: 0, count: 0, path_hash: '' })
         const status = registry.status(sessionId)
-        return { ...status, sessionId: typeof status.sessionId === 'string' ? status.sessionId : '' }
+        // DSH 0.3 validates tool output against the declared schema; do not leak
+        // registry bookkeeping such as initializedAt into the tool result.
+        return {
+          scope: status.scope,
+          enabled: status.enabled,
+          explicit: status.explicit,
+          sessionId: typeof status.sessionId === 'string' ? status.sessionId : '',
+        }
       },
     },
   ]

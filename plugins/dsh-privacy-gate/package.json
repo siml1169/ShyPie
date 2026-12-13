@@ -1,6 +1,6 @@
 {
   "name": "@shypie_privacy/dsh-privacy-gate",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "type": "module",
   "description": "ShyPie Filter: local attachment extraction/OCR, structural filtering and a fail-closed egress guard for DeepSeek Harness",
   "keywords": [
@@ -35,7 +35,7 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.0 <0.3.0"
+    "dsh": ">=0.2.0 <0.3.0 || ^0.3.0-rc.1"
   },
   "exports": {
     ".": "./index.js",

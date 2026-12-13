@@ -188,7 +188,7 @@ test('resolveArtifactPath keeps a relative name inside the directory', () => {
 function sessionTool(configOverrides = {}) {
   const state = { enabled: false, explicit: false }
   const sessions = {
-    status: () => ({ scope: 'session', enabled: state.enabled, explicit: state.explicit, sessionId: 's-1' }),
+    status: () => ({ scope: 'session', enabled: state.enabled, explicit: state.explicit, sessionId: 's-1', initializedAt: 123 }),
     setEnabled: (_id, value) => { state.enabled = value; state.explicit = true },
   }
   const tools = buildToolDefinitions({
@@ -227,6 +227,7 @@ test('privacy_session reports and can enable the current session', async () => {
   const before = await tool.execute({ action: 'status' }, exec)
   assert.equal(before.enabled, false)
   assert.equal(before.sessionId, 's-1')
+  assert.deepEqual(Object.keys(before).sort(), ['enabled', 'explicit', 'scope', 'sessionId'])
 
   const after = await tool.execute({ action: 'enable' }, exec)
   assert.equal(after.enabled, true)

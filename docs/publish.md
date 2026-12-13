@@ -124,7 +124,7 @@ Install the published npm release (`0.3.1`, including filter/PDF extraction):
 dsh plugin --profile <name> add @shypie_privacy/dsh-privacy-gate
 ```
 
-`engines.dsh` is `>=0.2.0 <0.3.0` (verified against `0.2.1-rc.5`). Widen it only after testing.
+`engines.dsh` is `>=0.2.0 <0.3.0 || ^0.3.0-rc.1` (verified against `0.3.0-rc.1`). Widen it only after testing.
 
 ## 4. Checklist
 
