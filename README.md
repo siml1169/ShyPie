@@ -25,7 +25,7 @@ This repository is a reference implementation of a two-plugin combo for
 | [`packages/pii-core`](packages/pii-core) | `@shypie_privacy/pii-core` | Zero-dependency detector + keyed-placeholder library shared by both plugins |
 | [`packages/local-extract`](packages/local-extract) | `@shypie_privacy/local-extract` | Local-only PDF / Office / scan → text CLI with fail-closed blocking |
 
-`pii-core` and `local-extract` are published on npm at **`0.3.0`**; the DSH bundle is at **`0.3.1`**;
+`pii-core` and `local-extract` are published on npm at **`0.3.0`**; the DSH bundle is at **`0.3.2`**;
 the legacy Magpie package is published at **`0.4.0`** with per-agent controls. The DSH bundle includes filter mode, image/PDF extraction and
 the composer switch. The Magpie middleware is in-tree at
 [magpie-community/plugins](https://github.com/magpie-community/plugins/tree/main/packages/privacy-gate)
@@ -140,7 +140,7 @@ flowchart TB
 
 ## Quick start
 
-The DSH bundle is on npm at `0.3.1` and contains the filter mode, image/PDF attachment extraction,
+The DSH bundle is on npm at `0.3.2` and contains the filter mode, image/PDF attachment extraction,
 and the composer switch. The Magpie middleware is in-tree at `magpie-community/plugins` but is not on
 npm yet; install it from a checkout (or the `0.4.0` branch in PR #1111) until the community publishes
 it. This repository also mirrors the `0.4.0` source at `plugins/magpie-privacy-gate`; the
@@ -153,7 +153,7 @@ it. This repository also mirrors the `0.4.0` source at `plugins/magpie-privacy-g
    community npm publish: `magpie plugin add @magpie-community/middleware-privacy-gate`.
    The ShyPie-scoped published package is `magpie plugin add @shypie_privacy/magpie-privacy-gate`.
 2. Install the DSH bundle — `dsh plugin --profile <name> add @shypie_privacy/dsh-privacy-gate`
-   installs `0.3.1`, including filter mode, PDF attachment extraction and the tool-registry egress fix. Use the checkout
+   installs `0.3.2`, including filter mode, PDF attachment extraction, the tool-registry egress fix and DSH 0.3 tool-output compatibility. Use the checkout
    (`dsh plugin --profile <name> add "$repo/plugins/dsh-privacy-gate"`) for an unreleased local build.
 3. In Magpie, enable masking under **Settings → Privacy** (text half of the combo).
 4. Open **Settings → Plugins → Installed → ShyPie Filter** (or the **ShyPie protection** card on the
@@ -221,7 +221,7 @@ LICENSE                   MIT
 ## Status
 
 Reference implementation, tested on one Windows machine. **Published:** `pii-core@0.3.0`,
-`local-extract@0.3.0`, `dsh-privacy-gate@0.3.1` and legacy `magpie-privacy-gate@0.4.0`.
+`local-extract@0.3.0`, `dsh-privacy-gate@0.3.2` and legacy `magpie-privacy-gate@0.4.0`.
 The Magpie middleware upstream is in-tree at **`0.4.0`** in review
 ([PR #1111](https://github.com/magpie-community/plugins/pull/1111)): per-agent controls, a page, an
 Agents-page panel and an agent-row action. This repository mirrors that source at
